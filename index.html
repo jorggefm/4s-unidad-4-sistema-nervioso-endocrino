@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>4S Unidad 4 — Sistema nervioso y endocrino</title>
+  <style>
+    :root{
+      --bg1:#07111f;
+      --bg2:#101827;
+      --card:#111827cc;
+      --text:#f8fafc;
+      --muted:#cbd5e1;
+      --blue:#38bdf8;
+      --green:#4ade80;
+      --orange:#fb923c;
+      --pink:#f472b6;
+      --yellow:#facc15;
+      --red:#fb7185;
+      --line:#334155;
+    }
+
+    *{box-sizing:border-box}
+    html,body{
+      margin:0;
+      height:100%;
+      overflow:hidden;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 10% 10%, rgba(56,189,248,.22), transparent 30%),
+        radial-gradient(circle at 90% 20%, rgba(74,222,128,.18), transparent 28%),
+        radial-gradient(circle at 50% 90%, rgba(251,146,60,.14), transparent 28%),
+        linear-gradient(135deg, var(--bg1), var(--bg2));
+      color:var(--text);
+    }
+
+    .deck{
+      display:flex;
+      width:900vw;
+      height:100vh;
+      transition: transform .55s cubic-bezier(.22,.9,.25,1);
+      touch-action: pan-y;
+    }
+
+    .slide{
+      width:100vw;
+      height:100vh;
+      padding:42px 58px 72px;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .slide::before{
+      content:"";
+      position:absolute;
+      inset:24px;
+      border:1px solid rgba(148,163,184,.18);
+      border-radius:32px;
+      pointer-events:none;
+      box-shadow:0 0 80px rgba(15,23,42,.45) inset;
+    }
+
+    .topline{
+      position:absolute;
+      top:30px;
+      left:58px;
+      right:58px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      font-size:18px;
+      color:var(--muted);
+      letter-spacing:.3px;
+      z-index:2;
+    }
+
+    .tag{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:8px 14px;
+      border-radius:999px;
+      background:rgba(15,23,42,.68);
+      border:1px solid rgba(148,163,184,.22);
+      backdrop-filter:blur(8px);
+    }
+
+    h1,h2,p{margin:0}
+    h1{
+      font-size:clamp(48px,6.4vw,88px);
+      line-height:.98;
+      letter-spacing:-2.5px;
+      max-width:1100px;
+    }
+    h2{
+      font-size:clamp(38px,5vw,70px);
+      line-height:1.03;
+      letter-spacing:-1.8px;
+      max-width:1080px;
+    }
+    .subtitle{
+      margin-top:26px;
+      font-size:clamp(23px,2.6vw,36px);
+      color:var(--muted);
+      max-width:1040px;
+      line-height:1.28;
+    }
+    .big-question{
+      font-size:clamp(34px,4.4vw,66px);
+      line-height:1.08;
+      letter-spacing:-1.5px;
+      max-width:1120px;
+    }
+    .accent-blue{color:var(--blue)}
+    .accent-green{color:var(--green)}
+    .accent-orange{color:var(--orange)}
+    .accent-yellow{color:var(--yellow)}
+    .accent-red{color:var(--red)}
+
+    .two-col{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:34px;
+      margin-top:34px;
+      align-items:stretch;
+    }
+
+    .panel{
+      background:rgba(15,23,42,.72);
+      border:1px solid rgba(148,163,184,.22);
+      border-radius:30px;
+      padding:30px;
+      box-shadow:0 22px 70px rgba(0,0,0,.22);
+      min-height:250px;
+    }
+
+    .panel.blue{border-color:rgba(56,189,248,.45); box-shadow:0 0 42px rgba(56,189,248,.12)}
+    .panel.green{border-color:rgba(74,222,128,.45); box-shadow:0 0 42px rgba(74,222,128,.12)}
+    .panel.orange{border-color:rgba(251,146,60,.44)}
+    .panel h3{
+      margin:0 0 18px;
+      font-size:clamp(26px,2.6vw,40px);
+    }
+    .panel p, .panel li{
+      font-size:clamp(20px,2vw,29px);
+      color:var(--muted);
+      line-height:1.28;
+    }
+
+    .route{
+      display:flex;
+      flex-wrap:wrap;
+      align-items:center;
+      gap:12px;
+      margin-top:34px;
+    }
+
+    .pill{
+      padding:16px 22px;
+      border-radius:999px;
+      background:rgba(15,23,42,.8);
+      border:1px solid rgba(148,163,184,.25);
+      font-size:clamp(20px,2vw,30px);
+      font-weight:750;
+      white-space:nowrap;
+    }
+    .arrow{
+      color:var(--muted);
+      font-size:clamp(26px,3vw,42px);
+      opacity:.9;
+    }
+
+    .comparison{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:28px;
+      margin-top:30px;
+    }
+    .comparison .item{
+      padding:22px 26px;
+      border-radius:26px;
+      background:rgba(15,23,42,.7);
+      border:1px solid rgba(148,163,184,.2);
+      font-size:clamp(22px,2.3vw,34px);
+      line-height:1.18;
+    }
+
+    .case-card{
+      margin-top:34px;
+      padding:34px;
+      border-radius:34px;
+      background:linear-gradient(135deg, rgba(15,23,42,.88), rgba(30,41,59,.72));
+      border:1px solid rgba(148,163,184,.25);
+    }
+    .case-card .case-title{
+      font-size:clamp(28px,3vw,44px);
+      font-weight:850;
+      margin-bottom:20px;
+    }
+    .case-card .case-text{
+      font-size:clamp(24px,2.5vw,38px);
+      line-height:1.18;
+      color:var(--muted);
+    }
+
+    .reveal-area{
+      margin-top:30px;
+      display:none;
+      animation:fadeUp .45s ease both;
+    }
+    .reveal-area.show{display:block}
+    @keyframes fadeUp{
+      from{opacity:0; transform:translateY(18px)}
+      to{opacity:1; transform:translateY(0)}
+    }
+
+    .answer{
+      padding:28px 32px;
+      border-radius:30px;
+      background:rgba(2,6,23,.72);
+      border:1px solid rgba(255,255,255,.14);
+      font-size:clamp(23px,2.4vw,38px);
+      line-height:1.24;
+    }
+
+    .button-row{
+      position:absolute;
+      left:58px;
+      bottom:24px;
+      right:58px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      z-index:10;
+    }
+
+    button{
+      border:0;
+      color:white;
+      font-weight:850;
+      cursor:pointer;
+      letter-spacing:.2px;
+      transition:transform .15s ease, opacity .15s ease, box-shadow .15s ease;
+    }
+    button:active{transform:scale(.97)}
+    .reveal-btn{
+      padding:17px 28px;
+      border-radius:999px;
+      font-size:20px;
+      background:linear-gradient(135deg, var(--orange), var(--pink));
+      box-shadow:0 14px 38px rgba(244,114,182,.25);
+    }
+    .nav-buttons{
+      display:flex;
+      gap:10px;
+      align-items:center;
+    }
+    .nav-btn{
+      width:50px;
+      height:50px;
+      border-radius:50%;
+      font-size:24px;
+      background:rgba(15,23,42,.85);
+      border:1px solid rgba(148,163,184,.3);
+    }
+    .counter{
+      min-width:82px;
+      text-align:center;
+      font-size:18px;
+      color:var(--muted);
+    }
+
+    .progress{
+      position:absolute;
+      left:0;
+      bottom:0;
+      height:6px;
+      width:100%;
+      background:rgba(148,163,184,.15);
+      z-index:15;
+    }
+    .progress-bar{
+      height:100%;
+      width:11.11%;
+      background:linear-gradient(90deg,var(--blue),var(--green),var(--orange));
+      transition:width .45s ease;
+    }
+
+    .formula{
+      font-size:clamp(32px,4vw,58px);
+      font-weight:900;
+      line-height:1.25;
+      margin-top:30px;
+    }
+
+    .mini{
+      font-size:clamp(18px,1.8vw,26px);
+      color:var(--muted);
+      line-height:1.3;
+    }
+
+    .habit-grid{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:18px;
+      margin-top:28px;
+    }
+    .habit{
+      padding:22px;
+      border-radius:26px;
+      background:rgba(15,23,42,.74);
+      border:1px solid rgba(148,163,184,.2);
+      font-size:clamp(20px,2.1vw,30px);
+      min-height:108px;
+      display:flex;
+      align-items:center;
+      gap:16px;
+    }
+    .emoji{
+      font-size:clamp(34px,3vw,50px);
+      flex:0 0 auto;
+    }
+
+    .classify{
+      display:grid;
+      grid-template-columns:1fr 1fr 1fr;
+      gap:18px;
+      margin-top:28px;
+    }
+    .mini-card{
+      background:rgba(15,23,42,.72);
+      border:1px solid rgba(148,163,184,.22);
+      border-radius:26px;
+      padding:24px;
+      min-height:155px;
+      font-size:clamp(20px,2vw,30px);
+      line-height:1.2;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+    }
+
+    .footer-hint{
+      position:absolute;
+      right:58px;
+      top:86px;
+      color:rgba(203,213,225,.72);
+      font-size:16px;
+      z-index:2;
+    }
+
+    @media (max-width: 800px){
+      .slide{padding:36px 24px 86px}
+      .topline{left:24px; right:24px}
+      .button-row{left:24px; right:24px}
+      .two-col,.comparison,.classify{grid-template-columns:1fr}
+      .habit-grid{grid-template-columns:1fr 1fr}
+      .footer-hint{display:none}
+    }
+  </style>
+</head>
+
+<body>
+  <main class="deck" id="deck">
+
+    <section class="slide">
+      <div class="topline"><span class="tag">4.° Secundaria · Unidad 4</span><span class="tag">Slide 1/9</span></div>
+      <div class="footer-hint">Desliza lateralmente o usa ← →</div>
+      <h1>¿Cómo se comunica tu cuerpo?</h1>
+      <p class="subtitle">La misma ruta explica una reacción rápida y una regulación lenta.</p>
+      <div class="case-card">
+        <div class="case-title">Pregunta de entrada</div>
+        <div class="case-text">
+          Si tocas algo caliente, respondes en menos de un segundo.<br>
+          Si comes mucho azúcar, tu cuerpo tarda minutos u horas en regularse.<br>
+          <span class="accent-yellow">¿Por qué?</span>
+        </div>
+      </div>
+      <div class="reveal-area">
+        <div class="answer">
+          Porque el cuerpo tiene dos grandes sistemas de control:
+          <span class="accent-blue">uno rápido</span>, el sistema nervioso;
+          y <span class="accent-green">uno más lento y sostenido</span>, el sistema endocrino.
+        </div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="topline"><span class="tag">La fórmula común</span><span class="tag">Slide 2/9</span></div>
+      <h2>Toda respuesta del cuerpo sigue una ruta</h2>
+      <div class="route">
+        <span class="pill">Estímulo</span><span class="arrow">→</span>
+        <span class="pill">Receptor</span><span class="arrow">→</span>
+        <span class="pill">Coordinador</span><span class="arrow">→</span>
+        <span class="pill">Señal</span><span class="arrow">→</span>
+        <span class="pill">Efector</span><span class="arrow">→</span>
+        <span class="pill">Respuesta</span>
+      </div>
+      <p class="subtitle">La pregunta clave no es solo “¿qué responde?”, sino <span class="accent-orange">qué señal usa</span> y <span class="accent-orange">cuánto demora</span>.</p>
+      <div class="reveal-area">
+        <div class="answer">
+          Esta ruta sirve para ambos sistemas. Lo que cambia es el tipo de señal:
+          <span class="accent-blue">impulso nervioso</span> o <span class="accent-green">hormona</span>.
+        </div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="topline"><span class="tag">Caso nervioso</span><span class="tag">Slide 3/9</span></div>
+      <h2>Tocas una olla caliente</h2>
+      <p class="subtitle">¿Qué ocurre primero: piensas o reaccionas?</p>
+      <div class="route">
+        <span class="pill">Calor</span><span class="arrow">→</span>
+        <span class="pill">Piel</span><span class="arrow">→</span>
+        <span class="pill">Médula</span><span class="arrow">→</span>
+        <span class="pill">Impulso nervioso</span><span class="arrow">→</span>
+        <span class="pill">Músculo</span><span class="arrow">→</span>
+        <span class="pill">Retiras la mano</span>
+      </div>
+      <div class="reveal-area">
+        <div class="answer">
+          Reaccionas primero. El reflejo puede procesarse en la <span class="accent-blue">médula espinal</span>
+          antes de que el cerebro “opine”. El sistema nervioso gana velocidad.
+        </div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="topline"><span class="tag">Caso endocrino</span><span class="tag">Slide 4/9</span></div>
+      <h2>Comes una torta</h2>
+      <p class="subtitle">¿Por qué tu glucosa no debería quedarse alta todo el día?</p>
+      <div class="route">
+        <span class="pill">Glucosa alta</span><span class="arrow">→</span>
+        <span class="pill">Páncreas</span><span class="arrow">→</span>
+        <span class="pill">Insulina</span><span class="arrow">→</span>
+        <span class="pill">Sangre</span><span class="arrow">→</span>
+        <span class="pill">Células</span><span class="arrow">→</span>
+        <span class="pill">Glucosa baja</span>
+      </div>
+      <div class="reveal-area">
+        <div class="answer">
+          El páncreas detecta la glucosa alta y libera <span class="accent-green">insulina</span>.
+          La señal viaja por sangre: es más lenta, pero regula durante más tiempo.
+        </div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="topline"><span class="tag">La diferencia central</span><span class="tag">Slide 5/9</span></div>
+      <h2>Sistema nervioso vs sistema endocrino</h2>
+      <div class="two-col">
+        <div class="panel blue">
+          <h3 class="accent-blue">Nervioso</h3>
+          <p>Señal eléctrica y neurotransmisores.</p>
+          <p>Viaja por neuronas.</p>
+          <p>Respuesta rápida, localizada y corta.</p>
+        </div>
+        <div class="panel green">
+          <h3 class="accent-green">Endocrino</h3>
+          <p>Señal hormonal.</p>
+          <p>Viaja por la sangre.</p>
+          <p>Respuesta más lenta, amplia y sostenida.</p>
+        </div>
+      </div>
+      <div class="reveal-area">
+        <div class="answer">
+          El nervioso es como un mensaje instantáneo. El endocrino es como una orden que circula por todo el colegio:
+          llega más lento, pero mueve a más gente.
+        </div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="topline"><span class="tag">El puente</span><span class="tag">Slide 6/9</span></div>
+      <h2>¿Qué conecta cerebro y hormonas?</h2>
+      <div class="formula">
+        <span class="accent-orange">Hipotálamo</span> → <span class="accent-orange">Hipófisis</span> → Glándula → Hormona → Efecto
+      </div>
+      <p class="subtitle">El hipotálamo detecta cambios internos. La hipófisis puede activar otras glándulas.</p>
+      <div class="reveal-area">
+        <div class="answer">
+          Ejemplo: hipotálamo → hipófisis → tiroides → hormonas tiroideas → cambios en el metabolismo.
+          Aquí se ve que el sistema nervioso y endocrino no compiten: se coordinan.
+        </div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="topline"><span class="tag">Tiroides y metabolismo</span><span class="tag">Slide 7/9</span></div>
+      <h2>La tiroides regula el ritmo del cuerpo</h2>
+      <div class="two-col">
+        <div class="panel orange">
+          <h3 class="accent-orange">Hipertiroidismo</h3>
+          <p>Demasiada actividad tiroidea.</p>
+          <p>Puede causar palpitaciones, sudoración, nerviosismo, pérdida de peso e intolerancia al calor.</p>
+        </div>
+        <div class="panel blue">
+          <h3 class="accent-blue">Hipotiroidismo</h3>
+          <p>Poca actividad tiroidea.</p>
+          <p>Puede causar cansancio, frío, aumento de peso, sueño y lentitud.</p>
+        </div>
+      </div>
+      <div class="reveal-area">
+        <div class="answer">
+          Una glándula pequeña puede afectar mucho porque sus hormonas modifican el metabolismo de muchas células.
+          Chiquita, pero con poder administrativo.
+        </div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="topline"><span class="tag">Cuidar los sistemas de control</span><span class="tag">Slide 8/9</span></div>
+      <h2>¿Se puede mejorar su funcionamiento?</h2>
+      <p class="subtitle">No se trata de “hackear” el cuerpo. Se trata de darle buenas condiciones.</p>
+      <div class="habit-grid">
+        <div class="habit"><span class="emoji">😴</span> Dormir con regularidad</div>
+        <div class="habit"><span class="emoji">🏃</span> Hacer actividad física</div>
+        <div class="habit"><span class="emoji">🥗</span> Comer de forma equilibrada</div>
+        <div class="habit"><span class="emoji">🧠</span> Practicar habilidades mentales</div>
+        <div class="habit"><span class="emoji">🧘</span> Manejar el estrés</div>
+        <div class="habit"><span class="emoji">🩺</span> Consultar si hay síntomas persistentes</div>
+      </div>
+      <div class="reveal-area">
+        <div class="answer">
+          El cuerpo funciona mejor cuando no lo tratamos como laptop con 2 % de batería.
+        </div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="topline"><span class="tag">Dinámica final</span><span class="tag">Slide 9/9</span></div>
+      <h2>Clasifica la señal</h2>
+      <p class="subtitle">Para cada caso responde: sistema que predomina, estímulo y respuesta.</p>
+      <div class="classify">
+        <div class="mini-card">Te cae agua fría en la espalda.</div>
+        <div class="mini-card">Pasas varias horas sin comer.</div>
+        <div class="mini-card">El profesor revisará cuadernos.</div>
+        <div class="mini-card">Cansancio, frío y aumento de peso.</div>
+        <div class="mini-card">Retiras la mano de una olla caliente.</div>
+        <div class="mini-card">Después de comer dulce, baja la glucosa.</div>
+      </div>
+      <div class="reveal-area">
+        <div class="answer">
+          Cierre: el cuerpo detecta cambios, envía señales y produce respuestas.
+          Si necesita velocidad, usa sobre todo el sistema nervioso.
+          Si necesita regulación sostenida, usa sobre todo el sistema endocrino.
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="button-row">
+    <button class="reveal-btn" id="revealBtn">Revelar</button>
+    <div class="nav-buttons">
+      <button class="nav-btn" id="prevBtn">‹</button>
+      <span class="counter" id="counter">1 / 9</span>
+      <button class="nav-btn" id="nextBtn">›</button>
+    </div>
+  </div>
+  <div class="progress"><div class="progress-bar" id="progressBar"></div></div>
+
+  <script>
+    const deck = document.getElementById('deck');
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const revealBtn = document.getElementById('revealBtn');
+    const counter = document.getElementById('counter');
+    const progressBar = document.getElementById('progressBar');
+    let index = 0;
+    let locked = false;
+
+    function update(){
+      deck.style.transform = `translateX(-${index * 100}vw)`;
+      counter.textContent = `${index + 1} / ${slides.length}`;
+      progressBar.style.width = `${((index + 1) / slides.length) * 100}%`;
+      const reveal = slides[index].querySelector('.reveal-area');
+      revealBtn.textContent = reveal && reveal.classList.contains('show') ? 'Ocultar' : 'Revelar';
+    }
+
+    function go(n){
+      index = Math.max(0, Math.min(slides.length - 1, n));
+      update();
+    }
+
+    async function countdown(){
+      if(locked) return;
+      const reveal = slides[index].querySelector('.reveal-area');
+      if(!reveal) return;
+
+      if(reveal.classList.contains('show')){
+        reveal.classList.remove('show');
+        revealBtn.textContent = 'Revelar';
+        return;
+      }
+
+      locked = true;
+      for (const n of [3,2,1]){
+        revealBtn.textContent = n;
+        await new Promise(r => setTimeout(r, 480));
+      }
+      reveal.classList.add('show');
+      revealBtn.textContent = 'Ocultar';
+      locked = false;
+    }
+
+    document.getElementById('nextBtn').addEventListener('click', () => go(index + 1));
+    document.getElementById('prevBtn').addEventListener('click', () => go(index - 1));
+    revealBtn.addEventListener('click', countdown);
+
+    document.addEventListener('keydown', (e) => {
+      if(e.key === 'ArrowRight' || e.key === 'PageDown') go(index + 1);
+      if(e.key === 'ArrowLeft' || e.key === 'PageUp') go(index - 1);
+      if(e.key === ' ' || e.key === 'Enter') countdown();
+    });
+
+    let startX = 0;
+    let endX = 0;
+
+    deck.addEventListener('touchstart', (e) => {
+      startX = e.changedTouches[0].screenX;
+    }, {passive:true});
+
+    deck.addEventListener('touchend', (e) => {
+      endX = e.changedTouches[0].screenX;
+      const diff = endX - startX;
+      if(Math.abs(diff) > 55){
+        if(diff < 0) go(index + 1);
+        else go(index - 1);
+      }
+    }, {passive:true});
+
+    update();
+  </script>
+</body>
+</html>
